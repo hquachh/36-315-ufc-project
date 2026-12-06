@@ -1,18 +1,95 @@
 ---
 title: "What Decides a UFC Fight?"
-author: "Sam Ethan Mathew · Meera Rajendran · Jacob Quan · Harrison Quach"
+subtitle: "Four pre-fight factors, 7,177 fights, 2010--2026"
+author: "Sam Ethan Mathew \\enspace·\\enspace Meera Rajendran \\enspace·\\enspace Jacob Quan \\enspace·\\enspace Harrison Quach"
+institute: "36-315 Statistical Graphics \\& Visualization \\enspace·\\enspace Carnegie Mellon \\enspace·\\enspace Fall 2026"
 date: "2026-12-07"
+date-format: long
 format:
   beamer:
     aspectratio: 169
-    theme: default
-    colortheme: dove
+    theme: moloch
+    themeoptions:
+      - progressbar=frametitle
+      - numbering=fraction
+      - block=fill
     fig-width: 11
-    fig-height: 5.0
+    fig-height: 5
     include-in-header:
       text: |
-        \setbeamertemplate{navigation symbols}{}
-        \setbeamerfont{frametitle}{size=\large,series=\bfseries}
+        % ===================================================================
+        % 36-315 deck skin. Moloch (the maintained fork of Metropolis) with a
+        % custom palette: neutral ink-on-paper furniture so that the only
+        % colour on a slide comes from the data graphic itself.
+        % ===================================================================
+        \usepackage{FiraSans}
+        \usepackage{anyfontsize}
+
+        \definecolor{ink}{HTML}{16212B}
+        \definecolor{paper}{HTML}{FBFAF7}
+        \definecolor{accent}{HTML}{2F6B7A}
+        \definecolor{muted}{HTML}{6B7780}
+        \definecolor{hairline}{HTML}{DCD8D2}
+
+        \setbeamercolor{normal text}{fg=ink, bg=paper}
+        \setbeamercolor{alerted text}{fg=accent}
+        \setbeamercolor{example text}{fg=accent}
+        \setbeamercolor{title}{fg=ink}
+        \setbeamercolor{subtitle}{fg=muted}
+        \setbeamercolor{author}{fg=ink}
+        \setbeamercolor{institute}{fg=muted}
+        \setbeamercolor{date}{fg=muted}
+        \setbeamercolor{frametitle}{fg=paper, bg=ink}
+        \setbeamercolor{progress bar}{fg=accent, bg=hairline}
+        \setbeamercolor{title separator}{fg=accent}
+        \setbeamercolor{progress bar in head/foot}{fg=accent, bg=hairline}
+        \setbeamercolor{progress bar in section page}{fg=accent, bg=hairline}
+        \setbeamercolor{frame footer}{fg=muted}
+        \setbeamercolor{page number in head/foot}{fg=muted}
+        \setbeamercolor{structure}{fg=accent}
+
+        \setbeamerfont{title}{size=\fontsize{26}{30}\selectfont, series=\bfseries}
+        \setbeamerfont{subtitle}{size=\fontsize{13}{16}\selectfont}
+        \setbeamerfont{author}{size=\fontsize{10}{13}\selectfont}
+        \setbeamerfont{institute}{size=\fontsize{8}{10}\selectfont}
+        \setbeamerfont{date}{size=\fontsize{8}{10}\selectfont}
+        \setbeamerfont{frametitle}{size=\fontsize{14}{16}\selectfont, series=\bfseries}
+
+        % ---- title page ---------------------------------------------------
+        \setbeamertemplate{title page}{%
+          \begin{minipage}[b][\paperheight][c]{\textwidth}
+            {\usebeamerfont{institute}\usebeamercolor[fg]{institute}%
+             \insertinstitute\par}
+            \vspace{5mm}
+            {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+            \vspace{4mm}
+            {\color{accent}\rule{24mm}{1.6pt}\par}
+            \vspace{4mm}
+            {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+            \vspace{9mm}
+            {\color{hairline}\rule{\textwidth}{0.4pt}\par}
+            \vspace{3mm}
+            {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+            \vspace{1.5mm}
+            {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+          \end{minipage}
+        }
+
+        % ---- a single headline statistic, for the data slide --------------
+        \newcommand{\stat}[2]{%
+          \begin{minipage}[t]{0.235\textwidth}
+            \raggedright
+            {\fontsize{21}{23}\selectfont\color{accent}\textbf{#1}}\\[3pt]
+            {\fontsize{8}{10}\selectfont\color{muted}#2}
+          \end{minipage}%
+        }
+
+        % ---- who is speaking, bottom-left of each graph slide -------------
+        \gdef\thespeaker{}\gdef\thetopic{}
+        \newcommand{\speaker}[2]{\gdef\thespeaker{#1}\gdef\thetopic{#2}}
+        \setbeamertemplate{frame footer}{%
+          \hspace{1mm}\textbf{\thespeaker}%
+          \ifx\thetopic\empty\else\enspace·\enspace\thetopic\fi}
 execute:
   warning: false
   message: false
@@ -24,9 +101,20 @@ execute:
 #| include: false
 source("_shared.R")
 
+# The deck sits on warm paper, not white. Plots are re-skinned to match so no
+# figure shows up as a white rectangle pasted onto the slide.
+paper_bg <- "#FBFAF7"
+on_paper <- theme(
+  plot.background   = element_rect(fill = paper_bg, colour = NA),
+  panel.background  = element_rect(fill = paper_bg, colour = NA),
+  legend.background = element_rect(fill = paper_bg, colour = NA),
+  legend.key        = element_rect(fill = paper_bg, colour = NA),
+  strip.background  = element_rect(fill = "#ECE8E2", colour = NA)
+)
+
 # =====================================================================
 # TEAM: SLIDE RULES — read before you build your slide.
-# 
+#
 # * Slides are due Mon Dec 7, 11:59 PM ET, as a **PDF**. Render with:
 #       quarto render slides.qmd --to beamer
 # * You get **ONE slide** and **ONE minute**.
@@ -43,53 +131,63 @@ source("_shared.R")
 # * Another 20 points are graph quality, and 10 points are for explaining what
 #   EACH AESTHETIC means. Be ready to say out loud what x, y, colour and shape
 #   each encode.
+# * Add `+ on_paper` to your plot so it sits on the deck's background, and
+#   `\speaker{Your Name}{Question N}` just above your slide.
 # =====================================================================
 ```
 
-## What an observation is
+## One row is one fight
 
-::: {.columns}
-::: {.column width="58%"}
+\speaker{The dataset}{TidyTuesday 2026-07-07 (fightr)}
 
-**One row = one UFC fight.**
+\vspace{0.5mm}
 
-- `r format(nrow(ufc_raw), big.mark = ",")` bouts, March 2010 – March 2026
-- 11 weight divisions, Women's Strawweight to Heavyweight
-- 118 variables per fight
+\stat{7,177}{fights, 2010 -- 2026}\hfill
+\stat{11}{weight divisions}\hfill
+\stat{118}{variables per fight}\hfill
+\stat{4}{questions, one each}
 
-**What we measure about each fight**
+\vspace{2.5mm}
 
-- How long it lasted, and in which round it ended
-- Who won, and how
-- Both fighters' age, reach, and career record
-- Pre-fight betting odds
+\textcolor{muted}{\footnotesize Each row records how long the fight lasted and how it ended, who won, both fighters' age, reach and career record, and the pre-fight betting odds.}
 
-:::
-::: {.column width="42%"}
+\vspace{1mm}
+
+\textcolor{hairline}{\rule{\textwidth}{0.4pt}}
+
+\vspace{-3mm}
 
 ```{r}
-#| fig-width: 4.6
-#| fig-height: 3.4
+#| fig-width: 10.6
+#| fig-height: 2.5
+#| out-width: "100%"
 ufc |>
   count(weight_class) |>
   ggplot(aes(x = n, y = fct_rev(weight_class), fill = weight_class)) +
-  geom_col() +
+  geom_col(width = 0.72) +
+  geom_text(aes(label = format(n, big.mark = ",")), hjust = -0.25,
+            size = 2.6, colour = "#6B7780") +
   scale_fill_manual(values = pal_div, guide = "none") +
-  labs(x = "Fights", y = NULL) +
-  theme_315(9)
+  scale_x_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(x = NULL, y = NULL) +
+  theme_315(9) +
+  on_paper +
+  theme(panel.grid = element_blank(), panel.border = element_blank(),
+        axis.text.x = element_blank(), axis.ticks = element_blank(),
+        axis.text.y = element_text(size = 7.4),
+        plot.margin = margin(2, 4, 0, 2))
 ```
-
-:::
-:::
 
 ## Fight length tracks weight — until it stops at the top
 
+\speaker{Sam Ethan Mathew}{Question 1 — fight length}
+
 ```{r}
-#| fig-width: 13.0
-#| fig-height: 5.4
+#| fig-width: 13.2
+#| fig-height: 5.6
 #| out-width: "100%"
 source("graphs/sam_g1.R")
-g1 + labs(title = NULL)
+g1 + labs(title = NULL, caption = NULL) + on_paper
 ```
 
 <!-- SAM'S ONE MINUTE:
@@ -102,12 +200,14 @@ g1 + labs(title = NULL)
 
 ## Youth's edge grows with the age gap — fastest in the lightest divisions
 
+\speaker{Meera Rajendran}{Question 4 — age gap}
+
 ```{r}
 #| fig-width: 11.5
 #| fig-height: 5.2
 #| out-width: "100%"
 source("graphs/meera_g1.R")
-g1 + labs(title = NULL)
+g1 + labs(title = NULL) + on_paper
 ```
 
 <!-- MEERA'S ONE MINUTE:
@@ -126,6 +226,8 @@ g1 + labs(title = NULL)
 
 ## Where a fight happens predicts how it ends; when it happens does not
 
+\speaker{Jacob Quan}{Question 2 — finish mix}
+
 ```{r}
 #| fig-width: 10.5
 #| fig-height: 4.95
@@ -136,10 +238,11 @@ source("graphs/jacob_g1.R")
 g1_slide <- g1 + labs(title = NULL, caption = NULL)
 g1_slide$layers[[2]]$aes_params$size <- 3.5   # percentage labels inside tiles
 g1_slide$layers[[3]]$aes_params$size <- 3.3   # division names above columns
-g1_slide + theme(plot.subtitle = element_text(size = 12.5),
-                 strip.text    = element_text(size = 13),
-                 legend.text   = element_text(size = 12),
-                 axis.text     = element_text(size = 10))
+g1_slide + on_paper +
+  theme(plot.subtitle = element_text(size = 12.5),
+        strip.text    = element_text(size = 13),
+        legend.text   = element_text(size = 12),
+        axis.text     = element_text(size = 10))
 ```
 
 <!-- JACOB'S ONE MINUTE:
@@ -155,13 +258,58 @@ g1_slide + theme(plot.subtitle = element_text(size = 12.5),
   If asked why the women's columns in 2010-2014 have no labels: they are 10 and
   32 fights, too thin to print on. -->
 
-## <!-- TODO Harrison: one sentence stating your finding -->
+## Harrison — one sentence stating your finding goes here
+
+\speaker{Harrison Quach}{Question 3 — betting odds}
+
+\vfill
+\begin{center}
+{\color{muted}\large Graph pending.}\\[2mm]
+{\color{muted}\footnotesize Avoid an ECDF, a line chart, a mosaic and a heat map —\\
+those four types are already taken by the rest of the group.}
+\end{center}
+\vfill
 
 ```{r}
 #| eval: false
 #| out-width: "100%"
 source("graphs/harrison_g1.R")
-g1
+g1 + labs(title = NULL) + on_paper
 ```
 
 <!-- HARRISON: note your aesthetics and your one-sentence takeaway here. -->
+
+## What the four questions have in common
+
+\speaker{}{}
+
+\vspace{2mm}
+
+Every factor we looked at predicts something — and then stops.
+
+\vspace{4mm}
+
+\begin{columns}[T]
+\begin{column}{0.31\textwidth}
+{\color{accent}\textbf{Weight}} \\[2mm]
+{\footnotesize Orders fight length across nine divisions, then the top two
+become indistinguishable.}
+\end{column}
+\begin{column}{0.31\textwidth}
+{\color{accent}\textbf{Era}} \\[2mm]
+{\footnotesize Moves the finish mix inside divisions, but the moves run
+opposite ways and cancel overall.}
+\end{column}
+\begin{column}{0.31\textwidth}
+{\color{accent}\textbf{Age}} \\[2mm]
+{\footnotesize Predicts the winner through the gap — and only through the gap.}
+\end{column}
+\end{columns}
+
+\vfill
+
+\textcolor{hairline}{\rule{\textwidth}{0.4pt}}
+
+\vspace{2mm}
+
+\textcolor{muted}{\footnotesize Full report, slides and code:\enspace\texttt{samethanmathew.github.io/36-315-ufc-project}}

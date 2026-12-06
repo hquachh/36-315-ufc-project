@@ -48,6 +48,10 @@ team-handbook.html   deadlines, checklists and rubric rules for the team
 graphs/
   sam_g1.R           survival curves by division        (Weeks 1-7)
   sam_g2.R           clustered heat map of timing bins  (Weeks 8-14)
+  jacob_g1.R         mosaic of finish type by era       (Weeks 1-7)
+  jacob_g2.R         yearly series, 3-year moving avg   (Weeks 8-14)
+  meera_g1.R         win rate by age-gap bin            (Weeks 1-7)
+  meera_g2.R         heat map over both fighters' ages  (Weeks 8-14)
 docs/                the published GitHub Pages site
 ```
 
@@ -60,6 +64,13 @@ TidyTuesday on first run and caches it locally.
 ```sh
 quarto render report.qmd --to html
 quarto render slides.qmd --to beamer
+```
+
+The deck uses the **moloch** Beamer theme (the maintained fork of Metropolis)
+and the Fira Sans family. If LaTeX cannot find them, install them once:
+
+```sh
+tlmgr install moloch fira
 ```
 
 ## Adding your section
