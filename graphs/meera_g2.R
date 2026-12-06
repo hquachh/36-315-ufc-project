@@ -25,4 +25,4 @@ g2 <- ggplot(age_grid, aes(x = older_bin, y = younger_bin, fill = p)) +
        y = "Younger fighter's age",
        fill = "Younger fighter\nwin rate") +
   theme_315() +
-  theme(panel.grid = element_blank())
+  theme(panel.grid.major = element_blank(), legend.position = "right")
