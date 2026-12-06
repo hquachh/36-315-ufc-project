@@ -77,5 +77,4 @@ g1 <- ggplot(bouts3, aes(x = minutes, colour = weight_class)) +
         plot.margin = margin(10, 250, 10, 10))
 
 ggsave("graph1_survival.png", g1, width = 13.2, height = 6.6, dpi = 200)
-cat("graph1 written\n")
 

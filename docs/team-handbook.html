@@ -274,17 +274,19 @@
       </ul>
     </div>
 
-    <div class="person todo">
-      <div class="hd"><h3>Meera</h3><span class="pill p-wait">Outstanding</span></div>
+    <div class="person done">
+      <div class="hd"><h3>Meera</h3><span class="pill p-ok">Complete</span></div>
       <p class="q">Does the younger fighter win more often as the age gap grows, and does that depend on weight division?</p>
       <ul class="check">
-        <li>Phrase the question so it motivates <em>why</em> this matters</li>
-        <li>Graph 1 — a Weeks 1–7 technique</li>
-        <li>Graph 2 — a Weeks 8–14 technique</li>
-        <li>Motivation sentence + interpretation for each graph</li>
-        <li>Your row in the sample-scope table</li>
-        <li>One slide, titled with your finding</li>
+        <li class="is-done">Research question stated</li>
+        <li class="is-done">Graph 1 — win rate by age-gap bin, one line per weight band (Weeks 1–7, Lab 7)</li>
+        <li class="is-done">Graph 2 — heat map over both fighters' ages (Weeks 8–14, Lab 8)</li>
+        <li class="is-done">Both interpretations written</li>
+        <li class="is-done">Row in the sample-scope table</li>
+        <li class="is-done">Presentation slide</li>
+        <li class="is-done">Logistic-regression LRTs added to the stats section</li>
       </ul>
+      <p class="q" style="margin-top:10px"><strong>Read before the meeting:</strong> two claims were edited for accuracy. The heat map's "it's the older fighter's age, not the gap" reading does not survive a test (p&nbsp;=&nbsp;0.16) and is now hedged; the per-point sample sizes and the "only red cell" count were corrected. The division-by-gap claim <em>did</em> survive (p&nbsp;=&nbsp;0.003) and is now the section's title.</p>
     </div>
 
   </div>
@@ -293,6 +295,7 @@
 <section class="sec">
   <h2>The uniqueness matrix — fill this in before anyone builds</h2>
   <p class="lede">Half your individual presentation grade is five all-or-nothing checks, and two of them are relative to your teammates. You cannot verify them alone, so settle this at a meeting.</p>
+  <p class="lede"><strong>Two types are now taken.</strong> Sam has the step/ECDF survival curve and Meera has the multi-line plot of conditional proportions, so <strong>Jacob and Harrison must not present a line chart.</strong> Jacob: an era trend is the obvious line chart, so present it as a stacked area, a mosaic, or stacked bars over time instead. Harrison: a calibration scatter, a hexbin, or a contour plot all stay clear of both. Heat maps already appear twice in the report, so treat that type as taken too.</p>
 
   <div class="tbl-wrap">
     <table>
@@ -320,9 +323,9 @@
         </tr>
         <tr>
           <td><strong>Meera</strong></td>
-          <td>— not yet chosen —</td>
-          <td><code>age_dif</code></td>
-          <td><span class="pill p-risk">Check</span></td>
+          <td>Multi-line conditional-proportion plot</td>
+          <td><code>r_age</code> / <code>b_age</code></td>
+          <td><span class="pill p-ok">Locked</span></td>
         </tr>
       </tbody>
     </table>

@@ -66,4 +66,3 @@ g2 <- (g2_dend | g2_heat) + plot_layout(widths = c(1, 5.2)) +
       plot.caption = element_text(colour = "grey40", size = 7.5, hjust = 0)))
 
 ggsave("graph2_heatmap.png", g2, width = 11, height = 5.5, dpi = 200)
-cat("graph2 written\n")

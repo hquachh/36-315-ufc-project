@@ -1,3 +1,9 @@
+# ===========================================================================
+# GRAPH 1 (Weeks 1-7, Lab 7: multiple lines) - younger fighter's win rate
+# across age-gap bins, one line per weight band plus an all-divisions line.
+# Also builds `ufc_age`, the sample shared with meera_g2.R and the age models
+# in the report's statistical analysis section.
+# ===========================================================================
 ufc_age <- ufc_raw |>
   filter(gender == "MALE",
          winner %in% c("Red", "Blue"),

@@ -62,15 +62,25 @@ heavyweight and heavyweight are statistically indistinguishable from each other
 (KS test, p = 0.63), so knowing a fight is "heavier" is useful right up until it
 isn't.
 
-<!-- TODO (whole team, write once all four questions are done): add 3-4
-     sentences here summarising what Jacob's, Harrison's and Meera's questions
-     found, then one sentence on what the four answers say together. Write for
-     a CMU undergraduate who has NOT taken this course — this report is made
-     public to the Statistics & Data Science department around Dec 11. -->
+The age-gap question lands in the same place by a different route. The younger
+fighter wins about 52% of the time when the two are a year or two apart and
+about 71% of the time when they are ten or more years apart, and how steeply
+that climbs depends on the division: each extra year of age gap is worth roughly
+twice as much in the lightest divisions as in the middle of the card. But the
+appealing follow-up story — that what really matters is the older fighter being
+old, rather than the gap itself — does not survive a test. Once both fighters'
+ages are allowed to act separately, they contribute in equal and opposite
+amounts, which is simply the age gap again.
+
+<!-- TODO (whole team, once Questions 2 and 3 exist): add 2-3 sentences here on
+     what Jacob's and Harrison's questions found, then one sentence on what all
+     four answers say together. Write for a CMU undergraduate who has NOT taken
+     this course — this report is made public to the Statistics & Data Science
+     department around Dec 11. -->
 
 ::: {.callout-note}
 ## To add
-One short paragraph summarising the findings from Questions 2, 3 and 4.
+A short summary of the findings from Questions 2 and 3.
 :::
 
 # The data
@@ -240,7 +250,7 @@ g2
 
 ---
 
-# Question 4 — Youth wins more as the gap grows, but it's mostly about the older fighter's age
+# Question 4 — Youth's edge grows with the age gap, and it grows fastest in the lightest divisions
 
 So the thing I'm broadly trying to explore here is how experience vs. youth plays into who wins a fight, and I'm using age as a way to compare the two. Fighting is super physical, so you'd assume the younger fighter just wins, since they're faster, they recover better, and they've taken less damage over their career. But the older fighter usually has more fights and more rounds under their belt, so they've seen a lot more. If youth was all that mattered, the younger fighter should win more and more as the age gap grows. If experience actually helps, there should be some spots where a bigger gap stops making a difference. Weight class could also change things, since lighter fighters rely a lot on speed, which drops off with age, while heavier fighters can lean more on power, which sticks around longer.
 
@@ -256,7 +266,7 @@ Each line shows the percent of fights the younger fighter won in each age-gap bi
 
 But interestingly, the climb isn't the same for every weight band. The lighter fighters have the steadiest and steepest increase, going from 51% all the way up to 80%. The other two bands kind of flatten out in the middle. For the heavier fighters, the win rate barely changes between a 3–4 year gap (58%) and a 7–9 year gap (59%), and for the middle band it actually drops a little, from 60% to 57%, before jumping up to 71% at 10+ years. Around the 3–6 year range, all four lines end up pretty close together, somewhere between 54% and 60%.
 
-I didn't expect this, I kinda assumed the younger fighter would always win more as the gap grew, since it's a game of physical prowess. But it seems like in some weight classes, a few extra years of experience can make up for being older, at least until the gap gets big enough that age catches up. I wouldn't read too much into the small dips yet, though. Each point is only based on about 100 to 650 fights, so a two or three point drop like the one in the middle band could just be noise. Age also isn't a perfect stand-in for experience, since two fighters the same age can have a really different number of pro fights. From here, there's enough of a trend for me to notice it, so the next step would be a formal test to see if the age-gap effect actually differs by division.
+I didn't expect this, I kinda assumed the younger fighter would always win more as the gap grew, since it's a game of physical prowess. But it seems like in some weight classes, a few extra years of experience can make up for being older, at least until the gap gets big enough that age catches up. I wouldn't read too much into the small dips yet, though. Each division point is only based on about 110 to 670 fights, so a two or three point drop like the one in the middle band could just be noise. Age also isn't a perfect stand-in for experience, since two fighters the same age can have a really different number of pro fights. From here, there's enough of a trend for me to notice it, so the next step is a formal test of whether the age-gap effect really does differ by division — that test is in the statistical analysis section below, and it comes back significant.
 
 The line graph above shows that the younger fighter wins more as the age gap gets bigger, but the gap alone can't tell you why. A 10-year gap could be a 25-year-old against a 35-year-old, or a 30-year-old against a 40-year-old, and those are pretty different fights. So here I'm trying to figure out whether it's really the gap that matters, or if it's more about the older fighter just being old. To get at that, I split the age gap back into its two parts, the younger fighter's age and the older fighter's age, and made a heat map where each cell is the percent of fights the younger fighter won for that combination of ages. Blue means the younger fighter wins more, red means they win less, and white is right at 50%. I outlined the cells with fewer than 30 fights in orange instead of hiding them, so you can still see them but know not to trust them as much.
 
@@ -266,16 +276,21 @@ source("graphs/meera_g2.R")
 g2
 ```
 
-The clearest pattern is that the win rate goes up a lot as you move left to right, meaning as the older fighter gets older. For example, when the younger fighter is 28–30, their win rate climbs from 51% against someone 28–30 up to 71% against someone 40+. Moving up and down within a column changes a lot less. In the 37–39 column, the younger fighter wins around 64–66% whether they're 25–27, 28–30, or 31–33, even though the gap is shrinking as you go up. So broadly speaking, it seems like the older fighter's actual age matters more than the gap itself, and once a fighter is in their late 30s, they lose to younger opponents pretty consistently no matter how much younger those opponents are.
+The clearest pattern is that the win rate goes up a lot as you move left to right, meaning as the older fighter gets older. For example, when the younger fighter is 28–30, their win rate climbs from 51% against someone 28–30 up to 71% against someone 40+. Moving up and down within a column changes a lot less. In the 37–39 column, the younger fighter wins around 64–66% whether they're 25–27, 28–30, or 31–33, even though the gap is shrinking as you go up. Taken at face value, that looks like the older fighter's actual age mattering more than the gap itself: once a fighter is in their late 30s, they lose to younger opponents fairly consistently no matter how much younger those opponents are. I want to be careful with that reading, though, because the cells it rests on are thin. When I test it formally on all 5,753 fights (see the statistical analysis section), a model that uses both fighters' ages separately fits no better than one that uses the gap alone, $p = 0.16$. So the pattern in the map is suggestive, but this data cannot actually separate "the older fighter is old" from "the gap is large."
 
-But interestingly, the cells where both fighters are in the same age range are the lowest in their rows (51% when both are 28–30, 45% when both are 31–33, and 55% when both are 34–36), so when both fighters are 31–33, the younger one actually only wins 45% of the time. That's the one spot on the whole map that's red, and it lines up with what I saw in the line graph, where a small gap doesn't give youth much of an edge and experience might even help a little. I'd be careful with the orange cells though. The 100% in the bottom right corner is only 2 fights, and the other outlined cells have between 19 and 28 fights, so those percentages could easily change with more data. From here, it seems like the story is less "younger always wins" and more "fighters start to decline in their late 30s," which would be worth testing more formally.
+But interestingly, the cells where both fighters are in the same age range are the lowest in their rows (51% when both are 28–30, 45% when both are 31–33, and 55% when both are 34–36), so when both fighters are 31–33, the younger one actually only wins 45% of the time. That's the deepest red on the map — the only other cell below 50% is the 49% when the younger fighter is 25–27 against someone 27 or under — and it lines up with what I saw in the line graph, where a small gap doesn't give youth much of an edge and experience might even help a little. I'd be careful with the orange cells though. The 100% in the bottom right corner is only 2 fights, and the other outlined cells have between 19 and 28 fights, so those percentages could easily change with more data. So the honest version of the story is less "younger always wins" and more "youth's edge grows with the gap, and whether that is really about the older fighter's age is something this data cannot settle."
 
 ---
 
 # Formal statistical analysis
 
-> The rubric requires **at least one formal statistical analysis** to complement
-> a graph. This section satisfies that requirement for the whole report.
+<!-- Rubric: at least one formal statistical analysis is required. This section
+     carries two - one for Question 1, one for Question 4. -->
+
+Two of the claims above are strong enough to be worth testing rather than just
+read off a graph. Each test is chosen to match the shape of the claim it checks.
+
+## Question 1: do two divisions have the same duration distribution?
 
 The survival curves in Question 1 make a claim about entire distributions rather
 than about averages, so the natural test is the **two-sample Kolmogorov–Smirnov
@@ -321,6 +336,65 @@ means stated as a formal test, and it agrees with the bootstrap confidence
 interval reported above. Weight predicts fight length across most of the range,
 and then stops predicting it at the top.
 
+## Question 4: does the age-gap effect depend on division, and is it the gap or the age?
+
+Question 4 makes two claims that the graphs can suggest but not settle, and both
+are claims about a **binary outcome** — did the younger fighter win — so the
+natural tool is **logistic regression** with likelihood-ratio tests.
+
+The first claim is that the age gap matters more in some weight bands than
+others. That is a question about an interaction: we fit the younger fighter's
+win probability as a function of the age gap, then ask whether letting the gap's
+slope differ by weight band improves the fit.
+
+The second claim is harder. The heat map suggests that what really matters is the
+older fighter's age rather than the gap between the two. But the gap is just
+`older_age - younger_age`, so "only the gap matters" is a *restriction* on the
+two-age model: it says the two ages carry equal and opposite weight. That makes
+the two readings directly comparable with a one-degree-of-freedom test.
+
+```{r}
+#| label: age-models
+#| echo: true
+ages <- ufc_age |>
+  mutate(younger_age = pmin(r_age, b_age), older_age = pmax(r_age, b_age))
+
+m_gap      <- glm(younger_won ~ age_gap,              data = ages, family = binomial)
+m_bydiv    <- glm(younger_won ~ age_gap * division,   data = ages, family = binomial)
+m_bothages <- glm(younger_won ~ younger_age + older_age, data = ages, family = binomial)
+
+rbind(
+  `Does the gap's effect differ by weight band?` =
+    unlist(anova(m_gap, m_bydiv,    test = "LRT")[2, c("Deviance", "Df", "Pr(>Chi)")]),
+  `Do the two ages matter separately, or only via the gap?` =
+    unlist(anova(m_gap, m_bothages, test = "LRT")[2, c("Deviance", "Df", "Pr(>Chi)")])
+) |> round(4) |> knitr::kable(col.names = c("LR statistic", "df", "p-value"))
+```
+
+The two tests split the question cleanly.
+
+**The interaction is real.** Allowing the gap's slope to vary by weight band
+improves the fit, $\chi^2 = 15.73$ on 4 df, $p = 0.0034$. Fitted separately, each
+extra year of age gap multiplies the younger fighter's odds of winning by 1.12
+in the lighter divisions, 1.07 in the heavier ones, and only 1.03 in the middle
+band. So the ordering Meera reads off the line graph — lighter divisions
+steepest, middle band flattest — survives a formal test.
+
+**The "it's the older fighter's age" reading does not.** Freeing the two ages to
+act separately buys essentially nothing, $\chi^2 = 1.97$ on 1 df, $p = 0.16$, and
+the two fitted coefficients are nearly equal and opposite (a year on the older
+fighter: $+0.073$; a year on the younger: $-0.061$). Statistically, the win
+probability depends on the age gap and not on where the pair sits on the age
+scale. The heat map's left-to-right pattern is real, but it is what a pure gap
+effect looks like once both ages are allowed to vary, so the thinner cells that
+seemed to point past the gap cannot carry that conclusion.
+
+Read together with Question 1, the two sections make the same methodological
+point from opposite directions: a formal test can confirm a gradient the eye
+already sees (the interaction here, the extremes in Question 1) and just as
+easily refuse one it thought it saw (the plateau in Question 1, the
+age-versus-gap story here).
+
 ---
 
 # Conclusions
@@ -342,15 +416,31 @@ changes cluster membership depending on which features and linkage method are
 used. Both facts point the same way: the divisions are not a set of clean
 categories but a gradient with distinct ends and a blurry middle.
 
-<!-- TODO (whole team): add a paragraph tying in Questions 2, 3 and 4. Worth 10
-     basic + 5 detailed points, graded on whether the claims are actually
-     supported by the graphs. Do not overclaim — the detailed rating is
-     explicitly about the ACCURACY of the claims. -->
+Age behaves the same way. The age gap between two fighters predicts the winner
+across the whole range we observe — from 52% to 71% as the gap widens — and the
+size of that effect genuinely differs by division, which a likelihood-ratio test
+confirms. But it predicts the winner *only* through the gap. The natural richer
+story, that a fighter's absolute age is what matters and the gap is a proxy for
+it, cannot be distinguished from the plain gap effect in 5,753 fights. The
+factor works, and then the explanation for why it works runs out, exactly as
+weight did for fight length.
+
+Both questions therefore end in the same methodological place. The useful output
+of a graph is not only the pattern it shows but the boundary of what that pattern
+can support, and in both cases a formal test was needed to find that boundary:
+the eye read a reversal into the heaviest divisions and an age effect into the
+heat map, and neither one held.
+
+<!-- TODO (whole team, once Questions 2 and 3 exist): extend this paragraph to
+     the era and betting-market findings. Worth 10 basic + 5 detailed points,
+     graded on whether the claims are actually supported by the graphs. Do not
+     overclaim — the detailed rating is explicitly about the ACCURACY of the
+     claims. -->
 
 ::: {.callout-note}
 ## To add
-A closing paragraph connecting the era, betting-market and age-gap findings to
-the pattern above.
+A closing sentence connecting the era and betting-market findings to the pattern
+above.
 :::
 
 # Future work
@@ -386,13 +476,29 @@ force measurements — only outcomes. Distinguishing a power effect from
 differences in pace, durability, or fighting style would need round-by-round
 strike data rather than one summary row per fight.
 
-<!-- TODO (whole team): add one or two future-work items specific to Questions
-     2, 3 and 4 — e.g. what Harrison's odds analysis could not settle, or what
-     Meera's age-gap question would need to separate age from experience. -->
+**Age is standing in for experience.** The age-gap question cannot separate the
+two: two fighters who are the same age can have very different numbers of
+professional bouts, and the dataset's own experience measure
+(`total_rounds_fought`) is itself a consequence of age. Settling whether the
+younger fighter wins because they are fresher or because their opponent has
+absorbed more damage would need a design that holds one of the two fixed —
+comparing fighters of the same age with very different round counts — and the
+UFC's matchmaking does not produce many such pairs.
+
+**Women's fights are excluded from the age-gap question for the same reason
+they are confounded in the fight-length question.** There are only 894 women's
+bouts with a decided winner, which is too few to spread across five age-gap bins
+and three weight bands. Whether youth's advantage grows at the same rate in
+women's divisions is simply unanswered here, and will stay unanswered until the
+UFC has run enough women's fights to support the split.
+
+<!-- TODO (whole team, once Questions 2 and 3 exist): add one future-work item
+     each for Jacob's and Harrison's questions — e.g. what the odds analysis
+     could not settle. -->
 
 ::: {.callout-note}
 ## To add
-One future-work item each from Questions 2, 3 and 4.
+One future-work item each from Questions 2 and 3.
 :::
 
 # References

@@ -23,28 +23,28 @@ execute:
 #| label: setup
 #| include: false
 source("_shared.R")
+
+# =====================================================================
+# TEAM: SLIDE RULES — read before you build your slide.
+# 
+# * Slides are due Mon Dec 7, 11:59 PM ET, as a **PDF**. Render with:
+#       quarto render slides.qmd --to beamer
+# * You get **ONE slide** and **ONE minute**.
+# * ASSERTION-EVIDENCE MODEL: the slide TITLE must be a full sentence stating
+#   your finding. A title like "Research Question #2 Graphic" loses points —
+#   the rubric calls this out by name.
+# * 50 of your 100 presentation points are the five graph requirements, scored
+#   ALL-OR-NOTHING at 10 points each:
+#       1. at least two variables (a dendrogram does NOT count)
+#       2. addresses your research question, and only yours
+#       3. contains one variable nobody else uses
+#       4. a graph type nobody else uses
+#       5. text / annotation on the graph
+# * Another 20 points are graph quality, and 10 points are for explaining what
+#   EACH AESTHETIC means. Be ready to say out loud what x, y, colour and shape
+#   each encode.
+# =====================================================================
 ```
-
-<!-- =====================================================================
-TEAM: SLIDE RULES — read before you build your slide.
-
-* Slides are due Mon Dec 7, 11:59 PM ET, as a **PDF**. Render with:
-      quarto render slides.qmd --to beamer
-* You get **ONE slide** and **ONE minute**.
-* ASSERTION-EVIDENCE MODEL: the slide TITLE must be a full sentence stating
-  your finding. A title like "Research Question #2 Graphic" loses points —
-  the rubric calls this out by name.
-* 50 of your 100 presentation points are the five graph requirements, scored
-  ALL-OR-NOTHING at 10 points each:
-      1. at least two variables (a dendrogram does NOT count)
-      2. addresses your research question, and only yours
-      3. contains one variable nobody else uses
-      4. a graph type nobody else uses
-      5. text / annotation on the graph
-* Another 20 points are graph quality, and 10 points are for explaining what
-  EACH AESTHETIC means. Be ready to say out loud what x, y, colour and shape
-  each encode.
-===================================================================== -->
 
 ## What an observation is
 
@@ -89,7 +89,7 @@ ufc |>
 #| fig-height: 5.4
 #| out-width: "100%"
 source("graphs/sam_g1.R")
-g1
+g1 + labs(title = NULL)
 ```
 
 <!-- SAM'S ONE MINUTE:
@@ -99,6 +99,30 @@ g1
   Takeaway: the curves stack in weight order from the first minute, 67% down to
   38% at the final bell — but light heavyweight and heavyweight are
   indistinguishable (KS test p = 0.63), so the ordering saturates at the top. -->
+
+## Youth's edge grows with the age gap — fastest in the lightest divisions
+
+```{r}
+#| fig-width: 11.5
+#| fig-height: 5.2
+#| out-width: "100%"
+source("graphs/meera_g1.R")
+g1 + labs(title = NULL)
+```
+
+<!-- MEERA'S ONE MINUTE:
+  Aesthetics: x = age gap between the two fighters, binned in years; y = share
+  of those fights won by the younger fighter; colour = weight band (orange
+  lighter, green middle, blue heavier) with black for all divisions combined;
+  line thickness marks that black all-divisions line as the summary; the two
+  text callouts mark the level-off and the 10+ year result.
+  Takeaway: the younger fighter goes from 52% at a 1-2 year gap to 71% at 10+,
+  but the climb is division-dependent - each extra year of gap is worth 1.12x
+  the odds in the lightest divisions versus 1.03x in the middle band, and that
+  interaction is significant (LRT p = 0.003).
+  If asked "so is it the gap or just being old?": the heat map in the report
+  suggests the older fighter's age, but freeing both ages fits no better than
+  the gap alone (p = 0.16), so this data cannot separate them. -->
 
 ## <!-- TODO Jacob: one sentence stating your finding -->
 
@@ -121,14 +145,3 @@ g1
 ```
 
 <!-- HARRISON: note your aesthetics and your one-sentence takeaway here. -->
-
-## <!-- TODO Meera: one sentence stating your finding -->
-
-```{r}
-#| eval: false
-#| out-width: "100%"
-source("graphs/meera_g1.R")
-g1
-```
-
-<!-- MEERA: note your aesthetics and your one-sentence takeaway here. -->

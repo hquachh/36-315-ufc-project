@@ -1,3 +1,10 @@
+# ===========================================================================
+# GRAPH 2 (Weeks 8-14, Lab 8: heat maps) - younger fighter's win rate by the
+# ages of BOTH fighters, so the age gap can be split into its two parts.
+# `ufc_age` is built in meera_g1.R; source it if this script is run on its own.
+# ===========================================================================
+if (!exists("ufc_age")) source("graphs/meera_g1.R")
+
 age_grid <- ufc_age |>
   mutate(
     younger_age = pmin(r_age, b_age),
