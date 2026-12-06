@@ -116,7 +116,7 @@ quoted in different sections can be compared correctly.
 | Fight length (Sam) | Standard three-round bouts with a decided winner, **n = `r format(nrow(bouts3), big.mark = ",")`** | Every fight must have the same 15 minutes available, or durations are not comparable |
 | Finish mix (Jacob) | *TODO* | *TODO* |
 | Betting accuracy (Harrison) | *TODO* | *TODO* |
-| Age gap (Meera) | *TODO* | *TODO* |
+| Age gap (Meera) | Men's bouts with a decided winner where the two fighters are different ages, **n = 5,753** | Same-age fights have no younger fighter, and women's bouts (about 900) are too few to split across five age-gap bins |
 
 # Research questions
 
@@ -125,7 +125,7 @@ quoted in different sections can be compared correctly.
    all the way up?
 2. **Finish mix (Jacob).** *TODO — state as one clear question.*
 3. **Betting accuracy (Harrison).** *TODO — state as one clear question.*
-4. **Age gap (Meera).** *TODO — state as one clear question.*
+4. **Age gap (Meera).** Does the younger fighter win more often as the age gap between the two fighters gets bigger, and does that depend on the weight division?
 
 <!-- Each question is worth 2.25 points for being CLEARLY STATED, plus a shared
      0-5 quality rating. A shallow question ("what does the distribution of X
