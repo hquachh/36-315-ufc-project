@@ -240,27 +240,35 @@ g2
 
 ---
 
-# Question 4 — <!-- TODO: Meera, a title that states the finding -->
+# Question 4 — Youth wins more as the gap grows, but it's mostly about the older fighter's age
 
-<!-- TODO (Meera): motivation. -->
+So the thing I'm broadly trying to explore here is how experience vs. youth plays into who wins a fight, and I'm using age as a way to compare the two. Fighting is super physical, so you'd assume the younger fighter just wins, since they're faster, they recover better, and they've taken less damage over their career. But the older fighter usually has more fights and more rounds under their belt, so they've seen a lot more. If youth was all that mattered, the younger fighter should win more and more as the age gap grows. If experience actually helps, there should be some spots where a bigger gap stops making a difference. Weight class could also change things, since lighter fighters rely a lot on speed, which drops off with age, while heavier fighters can lean more on power, which sticks around longer.
+
+To look at this, I used men's fights that had a clear winner and where the two fighters weren't the same age (n = 5,753). For each fight I calculated the age gap and whether the younger fighter won, put the gaps into five bins (1–2, 3–4, 5–6, 7–9, and 10+ years), and grouped the eight men's divisions into three weight bands: lighter (flyweight to featherweight), middle (lightweight and welterweight), and heavier (middleweight to heavyweight). I left out women's fights because there are only about 900 of them, and splitting those across five age-gap bins would leave too few fights per point to really trust.
 
 ```{r}
 #| label: fig-meera-1
-#| eval: false
 source("graphs/meera_g1.R")
 g1
 ```
 
-<!-- TODO (Meera): interpretation. -->
+Each line shows the percent of fights the younger fighter won in each age-gap bin, and the thick black line is all three weight bands combined. Across all divisions, the younger fighter's win rate goes up a lot, from about **52%** when the fighters are 1–2 years apart to about **71%** when they're 10+ years apart. So broadly speaking, the bigger the age gap, the more likely the younger fighter is to win, and youth still has a slight edge even when the gap is small.
+
+But interestingly, the climb isn't the same for every weight band. The lighter fighters have the steadiest and steepest increase, going from 51% all the way up to 80%. The other two bands kind of flatten out in the middle. For the heavier fighters, the win rate barely changes between a 3–4 year gap (58%) and a 7–9 year gap (59%), and for the middle band it actually drops a little, from 60% to 57%, before jumping up to 71% at 10+ years. Around the 3–6 year range, all four lines end up pretty close together, somewhere between 54% and 60%.
+
+I didn't expect this, I kinda assumed the younger fighter would always win more as the gap grew, since it's a game of physical prowess. But it seems like in some weight classes, a few extra years of experience can make up for being older, at least until the gap gets big enough that age catches up. I wouldn't read too much into the small dips yet, though. Each point is only based on about 100 to 650 fights, so a two or three point drop like the one in the middle band could just be noise. Age also isn't a perfect stand-in for experience, since two fighters the same age can have a really different number of pro fights. From here, there's enough of a trend for me to notice it, so the next step would be a formal test to see if the age-gap effect actually differs by division.
+
+The line graph above shows that the younger fighter wins more as the age gap gets bigger, but the gap alone can't tell you why. A 10-year gap could be a 25-year-old against a 35-year-old, or a 30-year-old against a 40-year-old, and those are pretty different fights. So here I'm trying to figure out whether it's really the gap that matters, or if it's more about the older fighter just being old. To get at that, I split the age gap back into its two parts, the younger fighter's age and the older fighter's age, and made a heat map where each cell is the percent of fights the younger fighter won for that combination of ages. Blue means the younger fighter wins more, red means they win less, and white is right at 50%. I outlined the cells with fewer than 30 fights in orange instead of hiding them, so you can still see them but know not to trust them as much.
 
 ```{r}
 #| label: fig-meera-2
-#| eval: false
 source("graphs/meera_g2.R")
 g2
 ```
 
-<!-- TODO (Meera): interpretation. -->
+The clearest pattern is that the win rate goes up a lot as you move left to right, meaning as the older fighter gets older. For example, when the younger fighter is 28–30, their win rate climbs from 51% against someone 28–30 up to 71% against someone 40+. Moving up and down within a column changes a lot less. In the 37–39 column, the younger fighter wins around 64–66% whether they're 25–27, 28–30, or 31–33, even though the gap is shrinking as you go up. So broadly speaking, it seems like the older fighter's actual age matters more than the gap itself, and once a fighter is in their late 30s, they lose to younger opponents pretty consistently no matter how much younger those opponents are.
+
+But interestingly, the cells where both fighters are in the same age range are the lowest in their rows (51% when both are 28–30, 45% when both are 31–33, and 55% when both are 34–36), so when both fighters are 31–33, the younger one actually only wins 45% of the time. That's the one spot on the whole map that's red, and it lines up with what I saw in the line graph, where a small gap doesn't give youth much of an edge and experience might even help a little. I'd be careful with the orange cells though. The 100% in the bottom right corner is only 2 fights, and the other outlined cells have between 19 and 28 fights, so those percentages could easily change with more data. From here, it seems like the story is less "younger always wins" and more "fighters start to decline in their late 30s," which would be worth testing more formally.
 
 ---
 
