@@ -58,4 +58,4 @@ g1 <- ggplot(age_summary, aes(x = gap_bin, y = p, color = division, group = divi
        x = "Age gap between fighters (years)",
        y = "Percent of fights won by younger fighter",
        color = "Weight division") +
-  theme_minimal()
+  theme_315()
