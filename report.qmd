@@ -62,6 +62,15 @@ heavyweight and heavyweight are statistically indistinguishable from each other
 (KS test, p = 0.63), so knowing a fight is "heavier" is useful right up until it
 isn't.
 
+The finish-mix question sharpens the same point. The three ways a fight can end
+— knockout, submission, decision — are split almost identically in every era we
+observe, so the popular story that the sport has drifted toward the judges'
+scorecards does not show up in the data at all. What does show up is division:
+heavyweight and light heavyweight end in knockouts between 42% and 63% of the
+time, while the women's divisions reach a decision nearly two-thirds of the
+time. Era only matters inside particular divisions, and those movements run in
+opposite directions and cancel.
+
 The age-gap question lands in the same place by a different route. The younger
 fighter wins about 52% of the time when the two are a year or two apart and
 about 71% of the time when they are ten or more years apart, and how steeply
@@ -72,15 +81,15 @@ old, rather than the gap itself — does not survive a test. Once both fighters'
 ages are allowed to act separately, they contribute in equal and opposite
 amounts, which is simply the age gap again.
 
-<!-- TODO (whole team, once Questions 2 and 3 exist): add 2-3 sentences here on
-     what Jacob's and Harrison's questions found, then one sentence on what all
-     four answers say together. Write for a CMU undergraduate who has NOT taken
-     this course — this report is made public to the Statistics & Data Science
-     department around Dec 11. -->
+<!-- TODO (whole team, once Question 3 exists): add 2 sentences here on what
+     Harrison's question found, then one sentence on what all four answers say
+     together. Write for a CMU undergraduate who has NOT taken this course —
+     this report is made public to the Statistics & Data Science department
+     around Dec 11. -->
 
 ::: {.callout-note}
 ## To add
-A short summary of the findings from Questions 2 and 3.
+A short summary of the findings from Question 3.
 :::
 
 # The data
@@ -107,7 +116,7 @@ tibble::tribble(
   "winner",                "Categorical",  "Which corner won, Red or Blue",
   "finish",                "Categorical",  "How it ended: KO/TKO, submission, or a decision",
   "date",                  "Date",         "When the fight took place",
-  "age_dif",               "Quantitative", "Age gap between the two fighters, in years",
+  "r_age / b_age",         "Quantitative", "Each fighter's age on fight night; their difference is the age gap",
   "r_odds / b_odds",       "Quantitative", "Pre-fight American betting odds for each corner"
 ) |>
   knitr::kable(caption = "Variables used in this report.")
@@ -124,7 +133,7 @@ quoted in different sections can be compared correctly.
 | Question | Sample used | Why |
 |---|---|---|
 | Fight length (Sam) | Standard three-round bouts with a decided winner, **n = `r format(nrow(bouts3), big.mark = ",")`** | Every fight must have the same 15 minutes available, or durations are not comparable |
-| Finish mix (Jacob) | *TODO* | *TODO* |
+| Finish mix (Jacob) | Fights ending in a KO/TKO, a submission or a judges' decision, **n = 6,819** | Disqualifications, no contests and overturned results are not a way of *finishing* a fight, so they would distort the three-way mix |
 | Betting accuracy (Harrison) | *TODO* | *TODO* |
 | Age gap (Meera) | Men's bouts with a decided winner where the two fighters are different ages, **n = 5,753** | Same-age fights have no younger fighter, and women's bouts (about 900) are too few to split across five age-gap bins |
 
@@ -133,7 +142,8 @@ quoted in different sections can be compared correctly.
 1. **Fight length (Sam).** Do the eleven weight divisions sort into a small
    number of distinct fight-length profiles, and does that ordering track weight
    all the way up?
-2. **Finish mix (Jacob).** *TODO — state as one clear question.*
+2. **Finish mix (Jacob).** How has the mix of fight finishes — KO/TKO,
+   submission, decision — changed across eras, and does it differ by division?
 3. **Betting accuracy (Harrison).** *TODO — state as one clear question.*
 4. **Age gap (Meera).** Does the younger fighter win more often as the age gap between the two fighters gets bigger, and does that depend on the weight division?
 
@@ -200,29 +210,78 @@ throughout — it makes them more likely to end immediately.
 
 ---
 
-# Question 2 — <!-- TODO: Jacob, a title that states the finding -->
+# Question 2 — The finish mix barely changes across eras, but it differs sharply by division
 
-<!-- TODO (Jacob): one short paragraph motivating the question and naming the
-     variables you are about to plot. -->
+Every UFC fight ends in one of three ways: a knockout or technical knockout, a
+submission, or a decision from the judges. A common impression is that the sport
+has become more cautious over time, with fewer finishes and more fights going to
+the scorecards, and that the answer depends on the division. Era is a pre-fight
+factor — we know when a fight takes place before it starts — so it fits the
+larger question of how much of a fight can be predicted from what is known
+beforehand. Three variables carry this question: `finish` (how the fight ended,
+grouped into KO/TKO, submission or decision), `weight_class` (one of the eleven
+divisions), and `date` (used to define three eras: 2010–2014, 2015–2019 and
+2020–2026). Because every fight ends in exactly one of these ways, we work with
+the *share* of fights ending each way, and compare those shares across eras and
+divisions.
 
 ```{r}
 #| label: fig-jacob-1
-#| eval: false
+#| fig-width: 11
+#| fig-height: 9
 source("graphs/jacob_g1.R")
 g1
 ```
 
-<!-- TODO (Jacob): interpretation. What does the graph show, and what is the
-     takeaway for your research question? -->
+The mosaic plot shows the finish mix for each division in each era, where each
+column's width is that division's share of the era's fights and each tile's
+height is the share of its fights ending each way. The first thing to notice is
+that the overall mix is almost constant across eras: about 32–33% of fights end
+in KO/TKO, 17–20% in submission, and 48–50% in decision in every era.
+
+Division, however, separates fights far more than era does. Heavyweight and
+light heavyweight are the most knockout-heavy divisions in every era, with
+KO/TKO shares of 44–63% and 42–48%, while the women's divisions are the most
+decision-heavy, at roughly 58–67% decisions wherever the tiles are large enough
+to label. Within a division, the largest shift is in heavyweight, where KO/TKOs
+fall from 63% to 44% across the three eras, while lightweight moves the other
+way, rising from 25% to 37%. The takeaway for our question is that the finish
+mix is stable overall but not uniform: *where* a fight takes place tells us far
+more about how it will end than *when* it takes place. (The women's columns in
+2010–2014 are too thin to label because they contain only 10 and 32 fights.)
+
+The mosaic compresses sixteen years into three blocks, which is the right
+resolution for comparing divisions but the wrong one for seeing whether anything
+moved steadily. The next graph unrolls the same data year by year.
 
 ```{r}
 #| label: fig-jacob-2
-#| eval: false
+#| fig-width: 12
+#| fig-height: 5.5
 source("graphs/jacob_g2.R")
 g2
 ```
 
-<!-- TODO (Jacob): interpretation. -->
+The time series follows each finish type year by year for four weight groups,
+with the bold lines showing a centered three-year moving average and the faint
+lines showing the raw yearly values. Because the three panels share one scale,
+the finish types can be compared directly.
+
+Submissions are the least variable finish type: the light divisions fall from
+about 25% in 2010 to the high teens by the late 2010s, and from then on all four
+groups sit within a few points of each other, at roughly 13–20%. KO/TKO trends
+diverge by group: the heavy divisions decline from a peak of about 55% in 2013
+to about 44% in 2025, the middle divisions rise from about 31% to 41%, the light
+divisions rise from about 21% to the low 30s before easing back, and the women's
+divisions drop from about 31% in 2013 to the low-to-mid teens. Decisions are
+highest in the women's divisions (rising from about 52% to nearly 69%) and
+lowest in the heavy divisions, which drift up from about 33% to 40% in recent
+years.
+
+The takeaway is that era matters only *within* particular divisions: KO/TKOs and
+decisions move in opposite directions in different weight groups, and those
+shifts cancel out in the overall mix, which is why the mosaic plot looks so
+stable across eras.
 
 ---
 
@@ -416,6 +475,16 @@ changes cluster membership depending on which features and linkage method are
 used. Both facts point the same way: the divisions are not a set of clean
 categories but a gradient with distinct ends and a blurry middle.
 
+The finish mix makes the point from the other direction: a factor that sounds
+predictive can fail to predict anything at all. Era is known before every fight,
+and sixteen years is a long time for a sport to change, yet the split between
+knockouts, submissions and decisions is nearly identical in 2010–2014,
+2015–2019 and 2020–2026. The movement is real but local — heavyweight knockouts
+fell from 63% to 44% while lightweight knockouts rose from 25% to 37% — and
+because those shifts run in opposite directions they cancel in the aggregate.
+Division is doing the work that era appeared to be doing, which is the same
+substitution the fight-length question found.
+
 Age behaves the same way. The age gap between two fighters predicts the winner
 across the whole range we observe — from 52% to 71% as the gap widens — and the
 size of that effect genuinely differs by division, which a likelihood-ratio test
@@ -431,16 +500,14 @@ can support, and in both cases a formal test was needed to find that boundary:
 the eye read a reversal into the heaviest divisions and an age effect into the
 heat map, and neither one held.
 
-<!-- TODO (whole team, once Questions 2 and 3 exist): extend this paragraph to
-     the era and betting-market findings. Worth 10 basic + 5 detailed points,
-     graded on whether the claims are actually supported by the graphs. Do not
-     overclaim — the detailed rating is explicitly about the ACCURACY of the
-     claims. -->
+<!-- TODO (whole team, once Question 3 exists): extend this paragraph to the
+     betting-market finding. Worth 10 basic + 5 detailed points, graded on
+     whether the claims are actually supported by the graphs. Do not overclaim —
+     the detailed rating is explicitly about the ACCURACY of the claims. -->
 
 ::: {.callout-note}
 ## To add
-A closing sentence connecting the era and betting-market findings to the pattern
-above.
+A closing sentence connecting the betting-market finding to the pattern above.
 :::
 
 # Future work
@@ -492,13 +559,29 @@ and three weight bands. Whether youth's advantage grows at the same rate in
 women's divisions is simply unanswered here, and will stay unanswered until the
 UFC has run enough women's fights to support the split.
 
-<!-- TODO (whole team, once Questions 2 and 3 exist): add one future-work item
-     each for Jacob's and Harrison's questions — e.g. what the odds analysis
-     could not settle. -->
+**A finish type is not a fighting style.** Grouping outcomes into KO/TKO,
+submission and decision records how a fight was stopped, not how it was fought.
+A technical knockout from accumulated damage in round three and a flash knockout
+in the first thirty seconds are the same category here, and a decision does not
+distinguish a dominant shutout from a close split. The era question we can
+actually answer is whether the *stoppage mix* moved; whether the sport itself
+became more cautious would need round-by-round striking and control-time data,
+which this one-row-per-fight dataset does not carry.
+
+**Era is confounded with roster turnover.** The divisions did not hold still
+across the three eras: four women's divisions were added during the window, and
+the heavyweight decline from 63% to 44% knockouts coincides with a near-complete
+change of roster. We cannot separate "the sport changed" from "different
+fighters are now competing", because the dataset identifies fights rather than
+following careers. Tracking individual fighters across eras would separate the
+two, and is the natural next step.
+
+<!-- TODO (whole team, once Question 3 exists): add one future-work item for
+     Harrison's question — e.g. what the odds analysis could not settle. -->
 
 ::: {.callout-note}
 ## To add
-One future-work item each from Questions 2 and 3.
+One future-work item from Question 3.
 :::
 
 # References

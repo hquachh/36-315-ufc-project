@@ -124,16 +124,36 @@ g1 + labs(title = NULL)
   suggests the older fighter's age, but freeing both ages fits no better than
   the gap alone (p = 0.16), so this data cannot separate them. -->
 
-## <!-- TODO Jacob: one sentence stating your finding -->
+## Where a fight happens predicts how it ends; when it happens does not
 
 ```{r}
-#| eval: false
+#| fig-width: 10.5
+#| fig-height: 4.95
 #| out-width: "100%"
 source("graphs/jacob_g1.R")
-g1
+# Slide version: the report's caption and title are redundant here, and the
+# in-tile text needs to be larger once the mosaic is scaled down to one frame.
+g1_slide <- g1 + labs(title = NULL, caption = NULL)
+g1_slide$layers[[2]]$aes_params$size <- 3.5   # percentage labels inside tiles
+g1_slide$layers[[3]]$aes_params$size <- 3.3   # division names above columns
+g1_slide + theme(plot.subtitle = element_text(size = 12.5),
+                 strip.text    = element_text(size = 13),
+                 legend.text   = element_text(size = 12),
+                 axis.text     = element_text(size = 10))
 ```
 
-<!-- JACOB: note your aesthetics and your one-sentence takeaway here. -->
+<!-- JACOB'S ONE MINUTE:
+  Aesthetics: each panel is one era; column WIDTH = that division's share of the
+  era's fights, so wide columns are busy divisions; tile HEIGHT = the share of
+  that division's fights ending each way; fill colour = finish type (red
+  KO/TKO, blue submission, grey decision); the in-tile text is that share.
+  Takeaway: the overall mix is flat across all three eras - 32-33% KO/TKO,
+  17-20% submission, 48-50% decision - but division splits it hard: heavyweight
+  and light heavyweight run 42-63% KO/TKO while the women's divisions reach a
+  decision 58-67% of the time. Heavyweight KO/TKOs fell 63% -> 44% while
+  lightweight rose 25% -> 37%; opposite moves that cancel in the aggregate.
+  If asked why the women's columns in 2010-2014 have no labels: they are 10 and
+  32 fights, too thin to print on. -->
 
 ## <!-- TODO Harrison: one sentence stating your finding -->
 
